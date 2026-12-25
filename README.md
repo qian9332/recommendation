@@ -23,7 +23,8 @@ Each layer solves the previous layer's leftover problem — the six layers form 
 ## Repository Layout
 
 ```
-genrec/                    # M1 baseline funnel + M2/M4 (implemented & verified)
+recommendation/           # recommendation systems (multiple projects)
+├── genrec/               # M1 baseline funnel + M2/M4 (implemented & verified)
 ├── models/
 │   ├── two_tower.py       # dual-tower retrieval (in-batch negatives + logQ correction)
 │   ├── ranking.py         # DIN + MMoE ranking (distillation teacher)
@@ -40,7 +41,7 @@ m3_distill/                # L4: DistillTrainer + STAGES schedule + scaling swee
 m5_grpo/                   # GRPO trainer (group-relative advantage) + reward simulator
 m6_serving/                # L6: SpeculativeDecoder + quantize + KV cache + benchmark
 integration_test.py        # end-to-end smoke test (real data, real models, ~3s)
-docs/实验作业手册.md        # experiment handbook: baselines, per-layer ablation design
+recommendation/docs/实验作业手册.md        # experiment handbook: baselines, per-layer ablation design
 ```
 
 ## Quick Start
@@ -49,7 +50,7 @@ docs/实验作业手册.md        # experiment handbook: baselines, per-layer ab
 pip install torch pandas numpy pyarrow
 
 # 1. Baseline funnel (M1) — dual-tower + DIN/MMoE + DPP
-cd genrec && python scripts/run_m1.py
+cd recommendation/genrec && python scripts/run_m1.py
 
 # 2. HSTU v1 (M2) — semantic ID + next-token pretraining + beam search
 python scripts/run_m2.py --epochs 10        # add --mb for multi-behavior tokens
@@ -58,7 +59,7 @@ python scripts/run_m2.py --epochs 10        # add --mb for multi-behavior tokens
 python scripts/run_m4.py
 
 # 4. End-to-end integration test (distill → GRPO → speculative decoding)
-cd .. && python integration_test.py
+cd ../.. && python integration_test.py
 ```
 
 Data (Amazon Beauty) is downloaded automatically on first run of `run_m1.py`.
@@ -73,7 +74,7 @@ Data (Amazon Beauty) is downloaded automatically on first run of `run_m1.py`.
 | Distillation (smoke) | 20-step loss | 3.44 → 1.67, teacher gradients frozen |
 | Speculative decoding | accept/reject/fallback paths | all verified, no crash |
 
-Full experiment plan (7 experiments with control-variable design): see `docs/实验作业手册.md`.
+Full experiment plan (7 experiments with control-variable design): see `recommendation/docs/实验作业手册.md`.
 
 ## Implementation Notes
 
