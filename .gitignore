@@ -1,0 +1,15 @@
+# Data (200MB+, downloaded automatically by scripts)
+genrec/data/beauty/
+genrec/data/raw/
+*.parquet
+*.npy
+*.json.gz
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store
+
+# Model artifacts
+*.pt
+*.ckpt

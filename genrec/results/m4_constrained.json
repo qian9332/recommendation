@@ -1,0 +1,100 @@
+{
+  "config": {
+    "epochs": 1,
+    "n_test": 3,
+    "beam": 10,
+    "list_len": 10,
+    "device": "cpu",
+    "constraints": {
+      "max_per_author": 2,
+      "author_window": 5,
+      "category_quota": 0.4
+    },
+    "note": "A/B/C 共享同一 HSTU，唯一变量=生成方式；C 组 beam=20 与 M2 评估口径一致"
+  },
+  "A_constrained": {
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "violations": {
+      "seen": 0.0,
+      "author": 0.0,
+      "category": 0.0
+    },
+    "category_entropy": 0.0,
+    "latency_ms": {
+      "p50": 58.98594856262207,
+      "p99": 100.50559043884277
+    }
+  },
+  "B_unconstrained": {
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "violations": {
+      "seen": 1.0,
+      "author": 0.6666666666666666,
+      "category": 1.0
+    },
+    "category_entropy": 2.0879430945989,
+    "latency_ms": {
+      "p50": 298.40588569641113,
+      "p99": 537.9868364334106
+    }
+  },
+  "B2_unconstrained_beam20": {
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "violations": {
+      "seen": 1.0,
+      "author": 0.3333333333333333,
+      "category": 1.0
+    },
+    "category_entropy": 2.4716022614097977,
+    "latency_ms": {
+      "p50": 582.3318958282471,
+      "p99": 1005.1439094543457
+    }
+  },
+  "C_retrieval": {
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "violations": {
+      "seen": 0.0,
+      "author": 0.3333333333333333,
+      "category": 1.0
+    },
+    "category_entropy": 3.1219280948873624,
+    "latency_ms": {
+      "p50": 169.98815536499023,
+      "p99": 170.78653812408447
+    }
+  },
+  "C2_dpp_rerank": {
+    "hit@10": 0.0,
+    "mrr@10": 0.0,
+    "violations": {
+      "seen": 0.0,
+      "author": 0.0,
+      "category": 1.0
+    },
+    "category_entropy": 1.0,
+    "latency_ms": {
+      "p50": 168.65205764770508,
+      "p99": 170.40349960327148
+    }
+  },
+  "banned_sim": {
+    "n_banned": 50,
+    "A_after_removal": {
+      "hit@10": 0.0,
+      "banned_exposure": 0.0
+    },
+    "B_exposure": 0.0,
+    "C_exposure": 0.0,
+    "C2_exposure": 0.0
+  },
+  "m1_ref": {
+    "recall_top10": 0.010240128784152395,
+    "rank_top10": 0.00415865492107499,
+    "dpp_top10": 0.00326432052944596
+  }
+}
