@@ -20,6 +20,20 @@ L6 Speculative      two-tower draft + HSTU target verification + INT8 + KV cache
 
 Each layer solves the previous layer's leftover problem — the six layers form a non-interchangeable dependency chain.
 
+## Layer-to-Code Mapping (six layers, all included)
+
+| Layer | What it does | Code file | Status |
+|---|---|---|---|
+| L1 Semantic ID | RQ-VAE residual quantization + ZCA whitening + trie | `genrec/models/semantic_id.py` | verified (EXP-002, codebook 0%→100%) |
+| L2 Multi-behavior tokens | expose/click/duration/time tokenization | `genrec/data/beauty.py` + `genrec/scripts/run_m2.py --mb` | implemented |
+| L3 HSTU backbone | pointwise attention / RMSNorm / stochastic length (self-implemented) | `genrec/models/hstu.py` | verified (m2_hstu.json) |
+| L4 Distillation + scaling | candidate-subspace KD (T²) + multi-stage schedule + 36-point sweep | `m3_distill/distill.py` + `m3_distill/scaling_sweep.py` | integration-tested |
+| L5 List generation + constraints | whole-list autoregressive + author/category/seen checkers | `genrec/models/constrained_decode.py` | verified (m4_constrained.json) |
+| L6 Speculative decoding | two-tower draft + HSTU verify + INT8 + KV cache + benchmark | `m6_serving/speculative.py` | 3-path verified |
+| GRPO alignment | group-relative advantage + reward simulator | `m5_grpo/grpo.py` | mechanism-verified |
+| Baseline funnel | dual-tower + DIN/MMoE + DPP (comparison / teacher / draft) | `genrec/models/two_tower.py` + `ranking.py` + `dpp.py` | measured (EXP-001) |
+| E2E test | data → distill → GRPO → speculative, real data real models | `integration_test.py` | 3.3s all-pass |
+
 ## Repository Layout
 
 ```
